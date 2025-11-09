@@ -1,65 +1,364 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { Button } from "@/components/ui/button";
+import { MapPin, Phone, Mail } from "lucide-react";
+
+/**
+ * Required images (put under /public/images)
+ * - haeundae.jpg
+ * - svc-medical.jpg
+ * - svc-business.jpg
+ * - svc-tours.jpg
+ * - svc-stay.jpg
+ * - why-concierge.jpg
+ * - why-unboxing.jpg
+ * - why-tech.jpg
+ *
+ * Optional video (put under /public/videos)
+ * - unforgettable.mp4
+ */
+
+const heroImage = "/images/haeundae.jpg";
+
+// Why Us — image cards (photo top + teal overlay bottom)
+const WHY_CARDS = [
+  {
+    img: "/images/why-concierge.jpg",
+    title: "White-glove Concierge Support",
+    bullets: [
+      "Dedicated personal travel concierge",
+      "24/7 on-trip support",
+      "Pre-trip VIP reconfirmation",
+      "Vetted, concierge-approved vendors",
+      "Optional enhancements & add-ons",
+    ],
+  },
+  {
+    img: "/images/why-unboxing.jpg",
+    title: "Signature Welcome Experience",
+    bullets: [
+      "Delivered in a luxe welcome kit",
+      "Pre-curated, high-end experiences",
+      "Seamless booking: air · hotel · transfers",
+      "Built-in trip insurance options",
+      "Personalized digital itinerary app",
+    ],
+  },
+  {
+    img: "/images/why-tech.jpg",
+    title: "Simple Tech, Smart Redemptions",
+    bullets: [
+      "Online quote & redemption portal",
+      "Custom destination catalog by brand",
+      "Post-travel tax reporting",
+      "No group logistics or admin hassle",
+    ],
+  },
+];
+
+function Nav() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/70 backdrop-blur border-b">
+      <div className="mx-auto max-w-7xl px-4 py-3 flex items-center justify-between">
+        <div className="font-semibold tracking-wide text-lg">BUSAN ELITE CONCIERGE</div>
+        <div className="hidden md:flex items-center gap-8 text-sm">
+          <a href="#services" className="hover:opacity-70">Services</a>
+          <a href="#whyus" className="hover:opacity-70">Why Us</a>
+          <a href="#portfolio" className="hover:opacity-70">Portfolio</a>
+          <a href="#contact" className="hover:opacity-70">Contact</a>
+          <a href="#contact">
+            <Button className="rounded-2xl">Get Your Quote</Button>
+          </a>
+        </div>
+      </div>
+    </nav>
+  );
+}
+
+function Hero() {
+  return (
+    <header
+      className="relative h-[86vh] w-full flex items-center"
+      style={{
+        backgroundImage: `url(${heroImage})`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+      }}
+    >
+      <div className="absolute inset-0 bg-black/45" />
+      <div className="relative mx-auto max-w-7xl px-6 text-white">
+        <div className="max-w-3xl pt-24">
+          <p className="uppercase tracking-widest text-xs md:text-sm mb-4 opacity-90">
+            Premium Business & Tour Concierge — Busan
           </p>
+          <h1 className="text-4xl md:text-6xl font-semibold leading-tight mb-6">
+            Bespoke Tours, VIP Events & Executive Meetings
+          </h1>
+          <p className="text-base md:text-lg text-white/90 mb-8">
+            Fluent English team · Former U.S. police security lead · Experts across MICE, medical and lifestyle experiences
+          </p>
+          <div className="flex gap-3">
+            <a href="#services"><Button size="lg" className="rounded-2xl">Explore Services</Button></a>
+            <a href="#contact"><Button size="lg" variant="secondary" className="rounded-2xl">Contact</Button></a>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </div>
+    </header>
+  );
+}
+
+/** ---------- NEW: Impact video section (ONLY video) ---------- */
+function ImpactVideo() {
+  return (
+    <section aria-label="Unforgettable Busan" className="bg-white">
+      <div className="mx-auto max-w-7xl px-6 py-12 md:py-16">
+        <h2 className="text-center text-2xl md:text-3xl font-semibold tracking-tight mb-4">
+          Unforgettable Busan — We make it effortless
+        </h2>
+        <div className="mx-auto mb-6 h-1 w-16 rounded bg-slate-300" />
+
+        {/* 
+          ▶ 동영상 사용 방법
+          - 로컬 파일: /public/videos/unforgettable.mp4
+          - 외부 URL 사용 시 <source src="https://..." /> 로 교체
+        */}
+        <div className="relative w-full overflow-hidden rounded-2xl shadow">
+          <div className="aspect-video">
+            <video
+              className="h-full w-full object-cover"
+              autoPlay
+              muted
+              loop
+              playsInline
+              controls
+              poster="/images/haeundae.jpg"
+            >
+              <source src="/videos/unforgettable.mp4" type="video/mp4" />
+              {/* Optional fallback: <source src="https://your.cdn/video.mp4" type="video/mp4" /> */}
+              Your browser does not support the video tag.
+            </video>
+          </div>
         </div>
-      </main>
+      </div>
+    </section>
+  );
+}
+/** -------------------------------------------------------- */
+
+/** ---------- Our Main Services (modern cards) ---------- */
+function Services() {
+  const items = [
+    {
+      img: "/images/svc-medical.jpg",
+      n: "1",
+      title: "Medical / K-beauty Tours",
+      desc: [
+        "A. Hospital reservations & check-ups",
+        "B. Medical interpretation",
+        "C. Aesthetic, beauty & massage coordination",
+      ],
+    },
+    {
+      img: "/images/svc-business.jpg",
+      n: "2",
+      title: "Business Meetings",
+      desc: [
+        "A. Venue sourcing & business plan",
+        "B. Interpretation services",
+        "C. Shopping & group sightseeing",
+      ],
+    },
+    {
+      img: "/images/svc-tours.jpg",
+      n: "3",
+      title: "Tourism Consulting",
+      desc: [
+        "A. Curated gourmet & attractions tours",
+        "Custom routes, transport & guide arrangements",
+        "Incentive tour design upon request",
+      ],
+    },
+    {
+      img: "/images/svc-stay.jpg",
+      n: "4",
+      title: "Long-Stay Accommodation Support",
+      desc: [
+        "Hotel · residence · serviced apartment partnerships",
+        "Monthly long-stay plans & airport pickup",
+        "Settlement assistance for comfortable stays",
+      ],
+    },
+  ];
+
+  return (
+    <section id="services" className="py-20 md:py-28 bg-slate-50">
+      <div className="mx-auto max-w-7xl px-6">
+        <h2 className="text-center text-3xl md:text-4xl font-semibold tracking-tight">
+          Our Main Services
+        </h2>
+        <div className="mx-auto mt-4 mb-10 h-1 w-16 rounded bg-slate-300" />
+
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {items.map((s) => (
+            <article
+              key={s.title}
+              className="group overflow-hidden rounded-3xl border bg-white shadow-sm transition hover:shadow-lg"
+            >
+              {/* Image */}
+              <div className="relative overflow-hidden">
+                <img
+                  src={s.img}
+                  alt={s.title}
+                  className="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-black/10 to-transparent" />
+                <span className="absolute left-4 top-4 inline-flex items-center justify-center rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold shadow">
+                  {s.n}
+                </span>
+              </div>
+
+              {/* Copy */}
+              <div className="p-6">
+                <h3 className="text-lg md:text-xl font-semibold tracking-tight">
+                  {s.title}
+                </h3>
+
+                <ul className="mt-3 space-y-2 text-sm leading-relaxed text-slate-700">
+                  {s.desc.map((line, i) => (
+                    <li key={i} className="flex gap-2">
+                      <span className="select-none">✓</span>
+                      <span>{line}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <a
+                  href="#contact"
+                  className="mt-5 inline-block text-sm font-medium underline underline-offset-4 transition group-hover:no-underline"
+                >
+                  Learn more
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+/** ----------------------------------------------------- */
+
+function WhyUs() {
+  return (
+    <section id="whyus" className="py-20 md:py-28">
+      <div className="mx-auto max-w-7xl px-6">
+        <h2 className="text-2xl md:text-3xl font-semibold text-center mb-4">
+          WITH BEC, EVERY GUEST RECEIVES
+        </h2>
+        <div className="mx-auto h-0.5 w-16 bg-slate-300 mb-10" />
+        <div className="grid md:grid-cols-3 gap-6">
+          {WHY_CARDS.map((c) => (
+            <div
+              key={c.title}
+              className="relative overflow-hidden rounded-2xl shadow-lg border bg-white"
+            >
+              <img src={c.img} alt={c.title} className="w-full h-56 object-cover" />
+              <div className="bg-[#2C7A7B] text-white p-6">
+                <h3 className="text-xl font-semibold mb-3 leading-snug">{c.title}</h3>
+                <ul className="space-y-2 text-sm leading-relaxed">
+                  {c.bullets.map((b, i) => (
+                    <li key={i} className="flex gap-2">
+                      <span className="mt-1">✓</span>
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function PortfolioBanner() {
+  return (
+    <section id="portfolio" className="py-16 md:py-24">
+      <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-2 gap-8 items-center">
+        <div>
+          <h3 className="text-2xl md:text-3xl font-semibold mb-4">Portfolio & Case Studies</h3>
+          <p className="text-slate-600 mb-6">
+            From executive meetings and hosted buyer programs to private culinary tours and wellness checkups — see how we deliver for global clients.
+          </p>
+          <div className="flex gap-3">
+            <Button className="rounded-2xl">Latest Cases</Button>
+            <Button variant="secondary" className="rounded-2xl">Client Stories</Button>
+          </div>
+        </div>
+        <div className="rounded-2xl overflow-hidden shadow-lg">
+          <img src={heroImage} alt="Haeundae preview" className="w-full h-72 object-cover" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Contact() {
+  return (
+    <section id="contact" className="py-16 md:py-24 bg-slate-50">
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="rounded-3xl border p-8 md:p-12 bg-white shadow-sm">
+          <h3 className="text-2xl md:text-3xl font-semibold mb-3">Contact & Reservations</h3>
+          <p className="text-slate-600 mb-8">
+            Tell us your dates, party size, and purpose (tour / business / security / long-stay). We respond within 24h.
+          </p>
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="space-y-4">
+              <div className="flex items-center gap-3"><Phone className="w-4 h-4" /><span>+82 (0)51-000-0000</span></div>
+              <div className="flex items-center gap-3"><Mail className="w-4 h-4" /><a className="underline" href="mailto:booking@busanelite.com">booking@busanelite.com</a></div>
+              <div className="flex items-center gap-3"><MapPin className="w-4 h-4" /><span>Haeundae, Busan, South Korea</span></div>
+            </div>
+            <form className="space-y-4" action="mailto:booking@busanelite.com" method="post" encType="text/plain">
+              <input className="w-full border rounded-xl px-4 py-3" placeholder="Name" />
+              <input className="w-full border rounded-xl px-4 py-3" placeholder="Email" />
+              <textarea className="w-full border rounded-xl px-4 py-3 h-28" placeholder="Message (dates / party size / requests)" />
+              <Button className="rounded-2xl" type="submit">Send</Button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="py-10 border-t bg-white">
+      <div className="mx-auto max-w-7xl px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="text-sm text-slate-600">© {new Date().getFullYear()} Busan Elite Concierge. All rights reserved.</div>
+        <div className="text-sm text-slate-600 flex gap-4">
+          <a href="#" className="hover:underline">Privacy</a>
+          <a href="#" className="hover:underline">Terms</a>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+export default function Page() {
+  return (
+    <div className="font-sans">
+      <Nav />
+      <Hero />
+      {/* ▶ 새로 추가된 비디오 섹션 (텍스트 아래는 전부 동영상만) */}
+      <ImpactVideo />
+      {/* Services 먼저 노출 */}
+      <Services />
+      <WhyUs />
+      <PortfolioBanner />
+      <Contact />
+      <Footer />
     </div>
   );
 }
