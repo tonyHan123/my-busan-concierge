@@ -3,24 +3,8 @@
 import { Button } from "@/components/ui/button";
 import { MapPin, Phone, Mail } from "lucide-react";
 
-/**
- * Required images (put under /public/images)
- * - haeundae.jpg
- * - svc-medical.jpg
- * - svc-business.jpg
- * - svc-tours.jpg
- * - svc-stay.jpg
- * - why-concierge.jpg
- * - why-unboxing.jpg
- * - why-tech.jpg
- *
- * Optional video (put under /public/videos)
- * - unforgettable.mp4
- */
-
 const heroImage = "/images/haeundae.jpg";
 
-// Why Us — image cards (photo top + teal overlay bottom)
 const WHY_CARDS = [
   {
     img: "/images/why-concierge.jpg",
@@ -60,12 +44,28 @@ function Nav() {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-white/70 backdrop-blur border-b">
       <div className="mx-auto max-w-7xl px-4 py-3 flex items-center justify-between">
-        <div className="font-semibold tracking-wide text-lg">BUSAN ELITE CONCIERGE</div>
+        <div className="font-semibold tracking-wide text-lg">
+          BUSAN ELITE CONCIERGE
+        </div>
         <div className="hidden md:flex items-center gap-8 text-sm">
-          <a href="#services" className="hover:opacity-70">Services</a>
-          <a href="#whyus" className="hover:opacity-70">Why Us</a>
-          <a href="#portfolio" className="hover:opacity-70">Portfolio</a>
-          <a href="#contact" className="hover:opacity-70">Contact</a>
+          <a href="#intro" className="hover:opacity-70">
+            Introduction
+          </a>
+          <a href="/services/medical" className="hover:opacity-70">
+            Medical / K-beauty
+          </a>
+          <a href="/services/business" className="hover:opacity-70">
+            Business
+          </a>
+          <a href="/services/tourism" className="hover:opacity-70">
+            Tourism
+          </a>
+          <a href="/services/accommodation" className="hover:opacity-70">
+            Accommodation
+          </a>
+          <a href="#contact" className="hover:opacity-70">
+            Contact
+          </a>
           <a href="#contact">
             <Button className="rounded-2xl">Get Your Quote</Button>
           </a>
@@ -95,11 +95,24 @@ function Hero() {
             Bespoke Tours, VIP Events & Executive Meetings
           </h1>
           <p className="text-base md:text-lg text-white/90 mb-8">
-            Fluent English team · Former U.S. police security lead · Experts across MICE, medical and lifestyle experiences
+            Fluent English team · Former U.S. police security lead · Experts
+            across MICE, medical and lifestyle experiences
           </p>
           <div className="flex gap-3">
-            <a href="#services"><Button size="lg" className="rounded-2xl">Explore Services</Button></a>
-            <a href="#contact"><Button size="lg" variant="secondary" className="rounded-2xl">Contact</Button></a>
+            <a href="#services">
+              <Button size="lg" className="rounded-2xl">
+                Explore Services
+              </Button>
+            </a>
+            <a href="#contact">
+              <Button
+                size="lg"
+                variant="secondary"
+                className="rounded-2xl"
+              >
+                Contact
+              </Button>
+            </a>
           </div>
         </div>
       </div>
@@ -107,22 +120,21 @@ function Hero() {
   );
 }
 
-/** ---------- NEW: Impact video section (ONLY video) ---------- */
+/** ---------- Introduction Section ---------- */
 function ImpactVideo() {
   return (
-    <section aria-label="Do you have a plan to visit to busan?" className="bg-white">
+    <section
+      id="intro"
+      aria-label="Do you have a plan to visit busan?"
+      className="bg-white scroll-mt-24"
+    >
       <div className="mx-auto max-w-7xl px-6 py-12 md:py-16">
         <h2 className="text-center text-2xl md:text-3xl font-semibold tracking-tight mb-4">
-          Do you have a plan to visit busan? <br />
+          Do you have a plan to visit Busan? <br className="hidden md:block" />
           Choose us
         </h2>
         <div className="mx-auto mb-6 h-1 w-16 rounded bg-slate-300" />
 
-        {/* 
-          ▶ 동영상 사용 방법
-          - 로컬 파일: /public/videos/unforgettable.mp4
-          - 외부 URL 사용 시 <source src="https://..." /> 로 교체
-        */}
         <div className="relative w-full overflow-hidden rounded-2xl shadow">
           <div className="aspect-video">
             <video
@@ -135,7 +147,6 @@ function ImpactVideo() {
               poster="/images/haeundae.jpg"
             >
               <source src="/videos/unforgettable.mp4" type="video/mp4" />
-              {/* Optional fallback: <source src="https://your.cdn/video.mp4" type="video/mp4" /> */}
               Your browser does not support the video tag.
             </video>
           </div>
@@ -144,12 +155,13 @@ function ImpactVideo() {
     </section>
   );
 }
-/** -------------------------------------------------------- */
 
 /** ---------- Our Main Services (modern cards) ---------- */
 function Services() {
   const items = [
     {
+      id: "medical",
+      href: "/services/medical",
       img: "/images/svc-medical.jpg",
       n: "1",
       title: "Medical / K-beauty Tours",
@@ -160,6 +172,8 @@ function Services() {
       ],
     },
     {
+      id: "business",
+      href: "/services/business",
       img: "/images/svc-business.jpg",
       n: "2",
       title: "Business Meetings",
@@ -170,6 +184,8 @@ function Services() {
       ],
     },
     {
+      id: "tourism",
+      href: "/services/tourism",
       img: "/images/svc-tours.jpg",
       n: "3",
       title: "Tourism Consulting",
@@ -180,6 +196,8 @@ function Services() {
       ],
     },
     {
+      id: "accommodation",
+      href: "/services/accommodation",
       img: "/images/svc-stay.jpg",
       n: "4",
       title: "Long-Stay Accommodation Support",
@@ -202,10 +220,10 @@ function Services() {
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {items.map((s) => (
             <article
-              key={s.title}
-              className="group overflow-hidden rounded-3xl border bg-white shadow-sm transition hover:shadow-lg"
+              key={s.id}
+              id={s.id}
+              className="group overflow-hidden rounded-3xl border bg-white shadow-sm transition hover:shadow-lg scroll-mt-24"
             >
-              {/* Image */}
               <div className="relative overflow-hidden">
                 <img
                   src={s.img}
@@ -218,7 +236,6 @@ function Services() {
                 </span>
               </div>
 
-              {/* Copy */}
               <div className="p-6">
                 <h3 className="text-lg md:text-xl font-semibold tracking-tight">
                   {s.title}
@@ -234,7 +251,7 @@ function Services() {
                 </ul>
 
                 <a
-                  href="#contact"
+                  href={s.href}
                   className="mt-5 inline-block text-sm font-medium underline underline-offset-4 transition group-hover:no-underline"
                 >
                   Learn more
@@ -247,8 +264,8 @@ function Services() {
     </section>
   );
 }
-/** ----------------------------------------------------- */
 
+/** ---------- Remaining Sections ---------- */
 function WhyUs() {
   return (
     <section id="whyus" className="py-20 md:py-28">
@@ -263,9 +280,15 @@ function WhyUs() {
               key={c.title}
               className="relative overflow-hidden rounded-2xl shadow-lg border bg-white"
             >
-              <img src={c.img} alt={c.title} className="w-full h-56 object-cover" />
+              <img
+                src={c.img}
+                alt={c.title}
+                className="w-full h-56 object-cover"
+              />
               <div className="bg-[#2C7A7B] text-white p-6">
-                <h3 className="text-xl font-semibold mb-3 leading-snug">{c.title}</h3>
+                <h3 className="text-xl font-semibold mb-3 leading-snug">
+                  {c.title}
+                </h3>
                 <ul className="space-y-2 text-sm leading-relaxed">
                   {c.bullets.map((b, i) => (
                     <li key={i} className="flex gap-2">
@@ -288,17 +311,27 @@ function PortfolioBanner() {
     <section id="portfolio" className="py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-2 gap-8 items-center">
         <div>
-          <h3 className="text-2xl md:text-3xl font-semibold mb-4">Portfolio & Case Studies</h3>
+          <h3 className="text-2xl md:text-3xl font-semibold mb-4">
+            Portfolio & Case Studies
+          </h3>
           <p className="text-slate-600 mb-6">
-            From executive meetings and hosted buyer programs to private culinary tours and wellness checkups — see how we deliver for global clients.
+            From executive meetings and hosted buyer programs to private
+            culinary tours and wellness checkups — see how we deliver for
+            global clients.
           </p>
           <div className="flex gap-3">
             <Button className="rounded-2xl">Latest Cases</Button>
-            <Button variant="secondary" className="rounded-2xl">Client Stories</Button>
+            <Button variant="secondary" className="rounded-2xl">
+              Client Stories
+            </Button>
           </div>
         </div>
         <div className="rounded-2xl overflow-hidden shadow-lg">
-          <img src={heroImage} alt="Haeundae preview" className="w-full h-72 object-cover" />
+          <img
+            src={heroImage}
+            alt="Haeundae preview"
+            className="w-full h-72 object-cover"
+          />
         </div>
       </div>
     </section>
@@ -310,21 +343,54 @@ function Contact() {
     <section id="contact" className="py-16 md:py-24 bg-slate-50">
       <div className="mx-auto max-w-7xl px-6">
         <div className="rounded-3xl border p-8 md:p-12 bg-white shadow-sm">
-          <h3 className="text-2xl md:text-3xl font-semibold mb-3">Contact & Reservations</h3>
+          <h3 className="text-2xl md:text-3xl font-semibold mb-3">
+            Contact & Reservations
+          </h3>
           <p className="text-slate-600 mb-8">
-            Tell us your dates, party size, and purpose (tour / business / security / long-stay). We respond within 24h.
+            Tell us your dates, party size, and purpose (tour / business /
+            security / long-stay). We respond within 24h.
           </p>
           <div className="grid md:grid-cols-2 gap-6">
             <div className="space-y-4">
-              <div className="flex items-center gap-3"><Phone className="w-4 h-4" /><span>+82 (0)51-000-0000</span></div>
-              <div className="flex items-center gap-3"><Mail className="w-4 h-4" /><a className="underline" href="mailto:booking@busanelite.com">booking@busanelite.com</a></div>
-              <div className="flex items-center gap-3"><MapPin className="w-4 h-4" /><span>Haeundae, Busan, South Korea</span></div>
+              <div className="flex items-center gap-3">
+                <Phone className="w-4 h-4" />
+                <span>+82 (0)51-000-0000</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <Mail className="w-4 h-4" />
+                <a
+                  className="underline"
+                  href="mailto:booking@busanelite.com"
+                >
+                  booking@busanelite.com
+                </a>
+              </div>
+              <div className="flex items-center gap-3">
+                <MapPin className="w-4 h-4" />
+                <span>Haeundae, Busan, South Korea</span>
+              </div>
             </div>
-            <form className="space-y-4" action="mailto:booking@busanelite.com" method="post" encType="text/plain">
-              <input className="w-full border rounded-xl px-4 py-3" placeholder="Name" />
-              <input className="w-full border rounded-xl px-4 py-3" placeholder="Email" />
-              <textarea className="w-full border rounded-xl px-4 py-3 h-28" placeholder="Message (dates / party size / requests)" />
-              <Button className="rounded-2xl" type="submit">Send</Button>
+            <form
+              className="space-y-4"
+              action="mailto:booking@busanelite.com"
+              method="post"
+              encType="text/plain"
+            >
+              <input
+                className="w-full border rounded-xl px-4 py-3"
+                placeholder="Name"
+              />
+              <input
+                className="w-full border rounded-xl px-4 py-3"
+                placeholder="Email"
+              />
+              <textarea
+                className="w-full border rounded-xl px-4 py-3 h-28"
+                placeholder="Message (dates / party size / requests)"
+              />
+              <Button className="rounded-2xl" type="submit">
+                Send
+              </Button>
             </form>
           </div>
         </div>
@@ -337,10 +403,17 @@ function Footer() {
   return (
     <footer className="py-10 border-t bg-white">
       <div className="mx-auto max-w-7xl px-6 flex flex-col md:flex-row items-center justify-between gap-4">
-        <div className="text-sm text-slate-600">© {new Date().getFullYear()} Busan Elite Concierge. All rights reserved.</div>
+        <div className="text-sm text-slate-600">
+          © {new Date().getFullYear()} Busan Elite Concierge. All rights
+          reserved.
+        </div>
         <div className="text-sm text-slate-600 flex gap-4">
-          <a href="#" className="hover:underline">Privacy</a>
-          <a href="#" className="hover:underline">Terms</a>
+          <a href="#" className="hover:underline">
+            Privacy
+          </a>
+          <a href="#" className="hover:underline">
+            Terms
+          </a>
         </div>
       </div>
     </footer>
@@ -352,9 +425,7 @@ export default function Page() {
     <div className="font-sans">
       <Nav />
       <Hero />
-      {/* ▶ 새로 추가된 비디오 섹션 (텍스트 아래는 전부 동영상만) */}
       <ImpactVideo />
-      {/* Services 먼저 노출 */}
       <Services />
       <WhyUs />
       <PortfolioBanner />
