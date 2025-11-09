@@ -110,10 +110,11 @@ function Hero() {
 /** ---------- NEW: Impact video section (ONLY video) ---------- */
 function ImpactVideo() {
   return (
-    <section aria-label="Unforgettable Busan" className="bg-white">
+    <section aria-label="Do you have a plan to visit to busan?" className="bg-white">
       <div className="mx-auto max-w-7xl px-6 py-12 md:py-16">
         <h2 className="text-center text-2xl md:text-3xl font-semibold tracking-tight mb-4">
-          Unforgettable Busan — We make it effortless
+          Do you have a plan to visit busan? <br />
+          Choose us
         </h2>
         <div className="mx-auto mb-6 h-1 w-16 rounded bg-slate-300" />
 
