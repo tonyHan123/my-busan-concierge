@@ -51,16 +51,16 @@ function Nav() {
           <a href="#intro" className="hover:opacity-70">
             Introduction
           </a>
-          <a href="/services/medical" className="hover:opacity-70">
+          <a href="/site/services/medical" className="hover:opacity-70">
             Medical / K-beauty
           </a>
-          <a href="/services/business" className="hover:opacity-70">
+          <a href="/site/services/business" className="hover:opacity-70">
             Business
           </a>
-          <a href="/services/tourism" className="hover:opacity-70">
+          <a href="/site/services/tourism" className="hover:opacity-70">
             Tourism
           </a>
-          <a href="/services/accommodation" className="hover:opacity-70">
+          <a href="/site/services/accommodation" className="hover:opacity-70">
             Accommodation
           </a>
           <a href="#contact" className="hover:opacity-70">
@@ -161,7 +161,7 @@ function Services() {
   const items = [
     {
       id: "medical",
-      href: "/services/medical",
+      href: "/site/services/medical",
       img: "/images/svc-medical.jpg",
       n: "1",
       title: "Medical / K-beauty Tours",
@@ -173,7 +173,7 @@ function Services() {
     },
     {
       id: "business",
-      href: "/services/business",
+      href: "/site/services/business",
       img: "/images/svc-business.jpg",
       n: "2",
       title: "Business Meetings",
@@ -185,7 +185,7 @@ function Services() {
     },
     {
       id: "tourism",
-      href: "/services/tourism",
+      href: "/site/services/tourism",
       img: "/images/svc-tours.jpg",
       n: "3",
       title: "Tourism Consulting",
@@ -197,7 +197,7 @@ function Services() {
     },
     {
       id: "accommodation",
-      href: "/services/accommodation",
+      href: "/site/services/accommodation",
       img: "/images/svc-stay.jpg",
       n: "4",
       title: "Long-Stay Accommodation Support",

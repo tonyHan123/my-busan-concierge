@@ -1,19 +1,16 @@
-// app/(site)/layout.tsx
+// app/site/layout.tsx
 "use client";
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import "@/app/globals.css";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className="antialiased">
-        <Nav />
-        <main className="pt-[60px]">{children}</main>
-        <Footer />
-      </body>
-    </html>
+    <>
+      <Nav />
+      <main className="pt-[60px]">{children}</main>
+      <Footer />
+    </>
   );
 }
 
@@ -25,15 +22,19 @@ function Nav() {
           BUSAN ELITE CONCIERGE
         </Link>
         <div className="hidden md:flex items-center gap-8 text-sm">
-          <a href="/#intro" className="hover:opacity-70">Introduction</a>
-          <Link href="/services/medical" className="hover:opacity-70">Medical / K-beauty</Link>
-          <Link href="/services/business" className="hover:opacity-70">Business</Link>
-          <Link href="/services/tourism" className="hover:opacity-70">Tourism</Link>
-          <Link href="/services/accommodation" className="hover:opacity-70">Accommodation</Link>
-          <a href="/#contact" className="hover:opacity-70">Contact</a>
-          <a href="/#contact">
+          {/* 홈 섹션으로 스크롤 */}
+          <Link href="/#intro" className="hover:opacity-70">Introduction</Link>
+
+          {/* ✅ 절대 경로로 고정 */}
+          <Link href="/site/services/medical" className="hover:opacity-70">Medical / K-beauty</Link>
+          <Link href="/site/services/business" className="hover:opacity-70">Business</Link>
+          <Link href="/site/services/tourism" className="hover:opacity-70">Tourism</Link>
+          <Link href="/site/services/accommodation" className="hover:opacity-70">Accommodation</Link>
+
+          <Link href="/#contact" className="hover:opacity-70">Contact</Link>
+          <Link href="/#contact">
             <Button className="rounded-2xl">Get Your Quote</Button>
-          </a>
+          </Link>
         </div>
       </div>
     </nav>
